@@ -190,7 +190,7 @@ return {
         require("dap").step_out()
       end, { desc = "Step Out" })
       --
-      vim.keymap.set("n", "<leader>dB", function()
+      vim.keymap.set("n", "<leader>dn", function()
         require("dap").set_breakpoint()
       end, { desc = "[d]Set (non-persistent) Breakpoint" })
       vim.keymap.set("n", "<leader>dR", ":edit .vscode/launch.json<CR>", { desc = "[d] Open launch.json" })
@@ -298,6 +298,7 @@ return {
         function()
           require("dap-view").hover()
         end,
+        mode = { "n", "v" },
         desc = "[d] Hover variable",
       },
       {
@@ -305,6 +306,7 @@ return {
         function()
           require("dap-view").add_expr()
         end,
+        mode = { "n", "v" },
         desc = "[d] Add watch",
       },
 
@@ -338,7 +340,7 @@ return {
         desc = "[d] Focus watches",
       },
       {
-        "<leader>d4",
+        "<leader>dB",
         function()
           require("dap-view").jump_to_view "breakpoints"
         end,
