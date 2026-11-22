@@ -367,6 +367,44 @@ return {
         end,
         desc = "[d] Toggle text UI",
       },
+      { --workardoun
+        "<leader>d0",
+        function()
+          for _, win in ipairs(vim.api.nvim_list_wins()) do
+            local buf = vim.api.nvim_win_get_buf(win)
+
+            if vim.api.nvim_buf_get_name(buf):match "%[dap%-terminal%]" then
+              vim.api.nvim_win_close(win, false)
+              return
+            end
+          end
+
+          for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+            if vim.api.nvim_buf_get_name(buf):match "%[dap%-terminal%]" then
+              vim.cmd("botright sbuffer " .. buf)
+              return
+            end
+          end
+
+          vim.notify("DAP terminal not found", vim.log.levels.WARN)
+        end,
+        desc = "[d] Toggle DAP terminal",
+      },
+      {
+        "<leader>d1",
+        function()
+          for _, win in ipairs(vim.api.nvim_list_wins()) do
+            local buf = vim.api.nvim_win_get_buf(win)
+            local name = vim.api.nvim_buf_get_name(buf)
+            if not name:match "dap" then
+              vim.api.nvim_set_current_win(win)
+              return
+            end
+          end
+          vim.notify("DAP main not found", vim.log.levels.WARN)
+        end,
+        desc = "[d] Focus DAP main",
+      },
     },
 
     opts = {
