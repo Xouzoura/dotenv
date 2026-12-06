@@ -190,6 +190,7 @@ alias vi="nvim"
 alias vo="nvim -c 'sleep 100m | lua require(\"fzf-lua\").oldfiles()'"
 alias oil="nvim -c 'Oil'"
 alias vid="DAP_FULL_LAYOUT=1 nvim" # for debug
+alias dbui='nvim +"DBUIToggle"'
 
 # others
 alias mouse="keep-presence"
@@ -217,7 +218,6 @@ alias notesw="vi ~/vaults/notes/_work.md"
 alias notesd="vi ~/vaults/notes/_daily.md"
 alias n,=". ~/scripts/push_notes.sh pull" # pull notes
 alias n.=". ~/scripts/push_notes.sh push" # push notes
-alias dbui='nvim +"DBUIToggle"'
 alias wz='wezterm'
 alias packages='gpk' # Find the packages that are installed on my machine
 # use my hotspot
