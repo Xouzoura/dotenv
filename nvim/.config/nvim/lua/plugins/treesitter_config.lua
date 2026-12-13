@@ -84,9 +84,9 @@ return {
       vim.keymap.set({ "n", "x", "o" }, "]F", function()
         move.goto_next_end("@function.outer", "textobjects")
       end)
-      vim.keymap.set({ "n", "x", "o" }, "]C", function()
-        move.goto_next_end("@class.outer", "textobjects")
-      end)
+      -- vim.keymap.set({ "n", "x", "o" }, "]C", function() -- override the multicursor
+      --   move.goto_next_end("@class.outer", "textobjects")
+      -- end)
       vim.keymap.set({ "n", "x", "o" }, "[f", function()
         move.goto_previous_start("@function.outer", "textobjects")
       end)

@@ -29,27 +29,27 @@ autocmd({ "UIEnter", "BufReadPost", "BufNewFile" }, {
 })
 
 -- Start of others.
-local id = vim.api.nvim_create_augroup("startup", {
-  clear = false,
-})
-local persistbuffer = function(bufnr)
-  bufnr = bufnr or vim.api.nvim_get_current_buf()
-  vim.fn.setbufvar(bufnr, "bufpersist", 1)
-end
-
-vim.api.nvim_create_autocmd({ "BufRead" }, {
-  group = id,
-  pattern = { "*" },
-  callback = function()
-    vim.api.nvim_create_autocmd({ "InsertEnter", "BufModifiedSet" }, {
-      buffer = 0,
-      once = true,
-      callback = function()
-        persistbuffer()
-      end,
-    })
-  end,
-})
+-- local id = vim.api.nvim_create_augroup("startup", {
+--   clear = false,
+-- })
+-- local persistbuffer = function(bufnr)
+--   bufnr = bufnr or vim.api.nvim_get_current_buf()
+--   vim.fn.setbufvar(bufnr, "bufpersist", 1)
+-- end
+--
+-- vim.api.nvim_create_autocmd({ "BufRead" }, {
+--   group = id,
+--   pattern = { "*" },
+--   callback = function()
+--     vim.api.nvim_create_autocmd({ "InsertEnter", "OptionSet" }, {
+--       buffer = 0,
+--       once = true,
+--       callback = function()
+--         persistbuffer()
+--       end,
+--     })
+--   end,
+-- })
 
 -- Highlight the active window
 -- Define the highlight groups for active window/inactive window

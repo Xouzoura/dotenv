@@ -31,7 +31,11 @@ map("i", "<C-h>", "<Left>", { desc = "move left" })
 map("i", "<C-l>", "<Right>", { desc = "move right" })
 map("i", "<C-j>", "<Down>", { desc = "move down" })
 map("i", "<C-k>", "<Up>", { desc = "move up" })
-map("n", "<Esc>", "<cmd>noh<CR>", { desc = "general clear highlights" })
+map("n", "<Esc>", function()
+  vim.cmd "nohlsearch"
+  local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear highlights and multicursors" })
 
 -- Comment
 map("n", "<leader>/", "gcc", { desc = "toggle comment", remap = true })
@@ -69,7 +73,11 @@ map("n", "K", "5k")
 map("n", "n", "nzzzv")
 map("n", "N", "Nzzzv")
 -- close buffer, nvim, and save
-map("n", "Q", ":q!<enter>", { noremap = false })
+-- map("n", "Q", ":q!<enter>", { noremap = false }) # --0.13 uses multicursor
+map("n", "<Enter>", function()
+  vim.cmd.noh()
+  vim.cmd.echo()
+end)
 map("n", "QQ", ":qall<enter>", { noremap = false })
 map("n", "E", "$", { noremap = false })
 map("n", "B", "^", { noremap = false })
